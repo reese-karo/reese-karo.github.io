@@ -40,7 +40,7 @@
 						<a href="#" class="image"><img src="images/Reese.jpeg" alt="Reese Karo" /></a>
 						<div class="content">
 							<h2 class="major">About Me</h2>
-							<p>Hello! My name is Reese. I graduated in 2025 from the University of California, Santa Barbara with a B.S. in Applied Mathematics and a B.S. in Statistics and Data Science. I work as a Data Analyst at SpotGamma, where I build and maintain automated reporting pipelines, subscription analytics, and cohort-style views that leadership uses for month-over-month and year-over-year decisions. Recent focus areas include subscriber revenue and MRR, churn and retention, tier upgrades and downgrades, affiliate-driven growth, and clearer weekly versus monthly churn definitions so metrics stay trustworthy as the business scales.</p>
+							<p>Hello! My name is Reese. I graduated in 2025 from the University of California, Santa Barbara with a B.S. in Applied Mathematics and a B.S. in Statistics and Data Science. I work as a Data Analyst at SpotGamma, where I own the subscription analytics stack end to end: automated data pipelines, a Postgres warehouse, a Plotly dashboard, custom financial and subscription metrics, and an MCP connector that lets teammates ask custom questions in real time. Recent focus areas include subscriber revenue and MRR, churn and retention, affiliate-driven growth, and keeping metric definitions consistent as the business scales.</p>
 						</div>
 					</div>
 				</section>
@@ -74,7 +74,9 @@
 							<h2 class="major">Skills</h2>
 							<ul class="alt">
 								<li><strong>Programming Languages:</strong> Python, R, SQL, Shell Scripting</li>
-								<li><strong>Analytics &amp; Reporting:</strong> Pandas, NumPy, cohort and retention analysis, subscription metrics (MRR, churn, renewals, tier movement), Excel and Google Sheets reporting workflows</li>
+								<li><strong>Analytics &amp; Reporting:</strong> Pandas, NumPy, cohort and retention analysis, custom financial and subscription metrics (MRR, churn, renewals, tier movement)</li>
+									<li><strong>Data Engineering &amp; Infrastructure:</strong> PostgreSQL, cron-scheduled pipelines, AWS EC2, Railway, multi-source data integration (10+ sources)</li>
+									<li><strong>Dashboards &amp; AI Tooling:</strong> Plotly Dash, FastMCP (Model Context Protocol), OAuth 2.0</li>
 								<li><strong>Machine Learning:</strong> PyTorch (Torchvision, CUDA), TensorFlow, Keras, Scikit-Learn</li>
 								<li><strong>Visualization &amp; Exploration:</strong> Matplotlib, Seaborn, Polars, Tidyverse, Jupyter Notebooks</li>
 								<li><strong>Additional Tools:</strong> Git, Tableau, Linux/Unix</li>
@@ -90,15 +92,28 @@
 									<h3>Data Analyst at SpotGamma</h3>
 									<!-- SpotGamma logo-->
 									<img src="images/SpotGamma_Logo.png" alt="SpotGamma Logo" style="width: 200px; height: 200px;"/>
-									<p>I own end-to-end reporting workflows that turn transaction and membership data into leadership-ready metrics. I built and iterate on a Python pipeline that aggregates subscriber activity, classifies subscriber states, tracks product tier and billing-frequency movement, and exports structured outputs for our live Google Sheets dashboard.</p>
-									<p>On the analytics side, I work on month-over-month and year-over-year views across revenue, growth, churn, annual renewals, upgrades and downgrades, affiliate-attributed signups, and cohort retention. I also contribute to churn measurement design—balancing weekly operational visibility with monthly finalized churn so trends are actionable without being noisy—and to NPS and voice-of-customer analyses that summarize feedback by subscription tier.</p>
+									<p>I built and maintain a Python pipeline that turns membership and transaction data into monthly KPIs (MRR, churn, renewals, tier movement, affiliate attribution, cohorts) and writes them to PostgreSQL. A Plotly Dash dashboard surfaces them to leadership.</p>
+									<p>Nightly cron-scheduled syncs on an AWS EC2 server pull from 10+ sources (billing, email marketing, web analytics, support, scheduling, product usage) into Postgres. An identity layer links people across those sources, so funnel, retention and support questions can be answered together. I also helped design churn measurement that balances weekly visibility with finalized monthly numbers, and I contribute to NPS and voice-of-customer analyses.</p>
 									<!-- Tools and themes aligned with current role -->
 									<ul>
 										<li>Python, Pandas, NumPy</li>
+										<li>PostgreSQL and SQL (schemas, views, role-based access)</li>
+										<li>Plotly Dash dashboards</li>
+										<li>Cron-scheduled data pipelines on AWS EC2</li>
 										<li>Subscription analytics: MRR, churn, renewals, tier changes, cohorts</li>
-										<li>Automated reporting pipelines and Excel outputs for Google Sheets</li>
-										<li>Exploratory analysis in Jupyter (retention, churn, affiliates, dashboards)</li>
-										<li>Excel, Google Sheets, and cross-functional stakeholder communication</li>
+										<li>Custom financial and subscription metrics, and cross-functional stakeholder communication</li>
+									</ul>
+								</section>
+								<!-- Analytics MCP Server (SpotGamma) -->
+								<section>
+									<h3>Analytics MCP Server - SpotGamma</h3>
+									<p>I built a Model Context Protocol (MCP) server that lets teammates query the analytics database from Claude and get custom insights in real time, without waiting on a report. It is deployed on Railway and secured with Google OAuth sign-in. It follows industry-standard security and privacy practices: personally identifiable information (PII) is removed before data is exposed, access is read-only, and queries are validated before they run. Shared metric definitions are served to Claude so its answers match the dashboard.</p>
+									<!-- Stack used in the project -->
+									<ul>
+										<li>Python, FastMCP</li>
+										<li>PostgreSQL</li>
+										<li>OAuth 2.0 (Google sign-in)</li>
+										<li>Railway</li>
 									</ul>
 								</section>
 								<!-- SLAC National Accelerator Laboratory Capstone Project -->
